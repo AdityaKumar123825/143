@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        /* Isse screen black nahi hogi, ek sundar pinkish-red glow aayega */
+        body {
+            margin: 0;
+            background: #1a0005; 
+            color: white;
+            font-family: sans-serif;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            border: 2px solid #ff4d6d;
+            padding: 30px;
+            border-radius: 20px;
+            background: rgba(255, 77, 109, 0.1);
+            box-shadow: 0 0 20px #ff4d6d;
+            z-index: 10;
+        }
+        h1 { font-size: 3rem; color: #ff4d6d; margin: 0; }
+        p { font-size: 1.2rem; margin: 15px 0; }
+        button {
+            background: #ff4d6d;
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.5);
+        }
+        .kiss {
+            position: absolute;
+            font-size: 30px;
+            animation: moveUp 3s linear forwards;
+        }
+        @keyframes moveUp {
+            from { transform: translateY(100vh); opacity: 1; }
+            to { transform: translateY(-10vh); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h2 style="color: #ffb3c1;">HAPPY BIRTHDAY</h2>
+        <h1>RIDHIMA ❤️</h1>
+        <p>Meri Babu, I LOVE YOU SO MUCH! 💋</p>
+        <button onclick="start()">Touch My Heart 💋</button>
+    </div>
+
+    <audio id="music" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        function start() {
+            // Music Play
+            document.getElementById('music').play();
+            
+            // Kisses and Hearts start
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'kiss';
+                heart.innerHTML = Math.random() > 0.5 ? '💋' : '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                document.body.appendChild(heart);
+                setTimeout(() => heart.remove(), 3000);
+            }, 200);
+
+            // Change button text
+            document.querySelector('button').innerText = "I LOVE YOU FOREVER! ❤️";
+        }
+    </script>
+</body>
+</html>
